@@ -34,4 +34,9 @@ createCharts(await fetchDataFromServer("http://127.0.0.1:5000"), {
     globalMarketShare: "global-market-share",
     operatingCountries: "operating-countries",
   },
+  strategicObjectives: {
+    sharePrice: "share-price-bullet-chart",
+    globalMarketShare: "global-market-share-bullet-chart",
+    revenue: "revenue-bullet-chart",
+  },
 });

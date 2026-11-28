@@ -18,7 +18,7 @@ export default function createMarketShareTimeseriesChart(
   new MarketShareTimeSeriesChart(rootId, data);
 }
 
-class MarketShareTimeSeriesChart extends BasicTimeSeriesChart<MarketShare> {
+class MarketShareTimeSeriesChart extends BasicTimeSeriesChart<MarketShare[]> {
   constructor(rootId: string, data: MarketShare[]) {
     super(rootId, data, "Year", "Market Share (%)");
   }

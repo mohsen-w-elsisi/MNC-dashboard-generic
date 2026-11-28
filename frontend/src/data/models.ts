@@ -25,29 +25,19 @@ export interface MarketShare {
 }
 export type GlobalMarketShare = Omit<MarketShare, "country">;
 
-export interface StrategicObjectives {
-  sharePrice: {
-    bad: number;
-    satisfactory: number;
-    excellent: number;
-    goal: number;
-    current: number;
-  };
-  globalMarketShare: {
-    bad: number;
-    satisfactory: number;
-    excellent: number;
-    goal: number;
-    current: number;
-  };
-  revenue: {
-    bad: number;
-    satisfactory: number;
-    excellent: number;
-    goal: number;
-    current: number;
-  };
+export interface StrategicObjective {
+  objective: StrategicObjectiveSubject;
+  bad: number;
+  satisfactory: number;
+  excellent: number;
+  goal: number;
+  current: number;
 }
+
+export type StrategicObjectiveSubject =
+  | "sharePrice"
+  | "globalMarketShare"
+  | "revenue";
 
 export interface KPI {
   revenueThisYear: number;

@@ -35,13 +35,11 @@ export default function setupTabs({
 }
 
 function setUpTileAnimation(tabPanels: HTMLElement[]) {
-  tabPanels[0].querySelectorAll("article").forEach((article, index) => {
-    article.style.setProperty("--fly-delay", `${index * 0.1}s`);
+  tabPanels[0].querySelectorAll<HTMLElement>(".tile").forEach((tile, index) => {
+    tile.style.setProperty("--fly-delay", `${index * 0.1}s`);
   });
 
-  tabPanels[1]
-    .querySelectorAll<HTMLElement>("form, article")
-    .forEach((article, index) => {
-      article.style.setProperty("--fly-delay", `${index * 0.1}s`);
-    });
+  tabPanels[1].querySelectorAll<HTMLElement>(".tile").forEach((tile, index) => {
+    tile.style.setProperty("--fly-delay", `${index * 0.1}s`);
+  });
 }

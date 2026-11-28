@@ -18,7 +18,7 @@ export default function createSalesTimeseriesChart(
   new SalesTimeSeriesChart(rootId, data);
 }
 
-class SalesTimeSeriesChart extends BasicTimeSeriesChart<Sales> {
+class SalesTimeSeriesChart extends BasicTimeSeriesChart<Sales[]> {
   constructor(rootId: string, data: Sales[]) {
     super(rootId, data, "Date", "Sales ($)");
   }

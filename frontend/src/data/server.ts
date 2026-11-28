@@ -3,7 +3,7 @@ import type {
   Sales,
   MarketShare,
   SharePrice,
-  StrategicObjectives,
+  StrategicObjective,
 } from "./models";
 
 export default async function fetchDataFromServer(serverUrl: string) {
@@ -18,7 +18,9 @@ export default async function fetchDataFromServer(serverUrl: string) {
   const marketShare = (await marketShareResponse.json()) as MarketShare[];
   const sharePrice = (await shareValueResponse.json()) as SharePrice[];
   const strategicObjectives =
-    (await strategicObjectivesResponse.json()) as StrategicObjectives[];
+    (await strategicObjectivesResponse.json()) as StrategicObjective[];
+
+  console.log(strategicObjectives);
 
   return {
     sales,

@@ -55,9 +55,9 @@ export abstract class BasicChart<T> {
   protected xAxis: am5xy.Axis<am5xy.AxisRendererX>;
   protected yAxis: am5xy.Axis<am5xy.AxisRendererY>;
 
-  protected readonly data: T[];
+  protected readonly data: T;
 
-  constructor(rootId: string, data: T[], xLabel: string, yLabel: string) {
+  constructor(rootId: string, data: T, xLabel: string, yLabel: string) {
     this.data = data;
     this.root = am5.Root.new(rootId);
     this.chart = this.root.container.children.push(createXYChart(this.root));

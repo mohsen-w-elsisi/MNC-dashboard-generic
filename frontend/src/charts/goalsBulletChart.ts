@@ -1,75 +1,136 @@
 import * as am5 from "@amcharts/amcharts5";
 import * as am5xy from "@amcharts/amcharts5/xy";
-import { createXYChart } from "./common";
+import type {
+  StrategicObjective,
+  StrategicObjectiveSubject,
+} from "../data/models";
+import { BasicChart, seriesAnimationConfig } from "./common";
 
-const root = am5.Root.new("bullet-chart");
-const chart = root.container.children.push(createXYChart(root));
-
-const data = [
-  { category: "Egypt (2026)", value: 41.0, target: 38.0 },
-  { category: "USA (2026)", value: 36.5, target: 35.0 },
-  { category: "Germany (2026)", value: 29.5, target: 30.0 },
-  { category: "Qatar (2025)", value: 26.0, target: 28.0 },
-];
-
-const yAxis = chart.yAxes.push(
-  am5xy.CategoryAxis.new(root, {
-    categoryField: "category",
-    renderer: am5xy.AxisRendererY.new(root, {}),
-  }),
-);
-yAxis.data.setAll(data);
-
-const xAxis = chart.xAxes.push(
-  am5xy.ValueAxis.new(root, {
-    min: 0,
-    max: 60,
-    renderer: am5xy.AxisRendererX.new(root, {}),
-  }),
-);
-
-[
-  [0, 20, 0x9ca3af],
-  [20, 40, 0xd1d5db],
-  [40, 60, 0xf3f4f6],
-].forEach(([start, end, color]) => {
-  const rangeDataItem = xAxis.makeDataItem({ value: start, endValue: end });
-  xAxis.createAxisRange(rangeDataItem);
-  rangeDataItem.get("axisFill")?.setAll({
-    fill: am5.color(color),
-    fillOpacity: 0.4,
-    visible: true,
+export default function createGoalsBulletChart(
+  rootIds: { [key in StrategicObjectiveSubject]: string },
+  objectives: StrategicObjective[],
+): void {
+  objectives.forEach((objective) => {
+    new BulletChart(rootIds[objective.objective], objective);
   });
-});
+}
 
-const bar = chart.series.push(
-  am5xy.ColumnSeries.new(root, {
-    xAxis,
-    yAxis,
-    valueXField: "value",
-    categoryYField: "category",
-    //TODO: tooltip not working
-    tooltip: am5.Tooltip.new(root, {
-      labelText: "{categoryY}: [bold]{valueX}%[/] (Target: {target}%)",
-    }),
-  }),
-);
-bar.columns.template.setAll({
-  height: am5.percent(35),
-  fill: am5.color(0x1e3a8a),
-});
-bar.data.setAll(data);
+class BulletChart extends BasicChart<StrategicObjective> {
+  constructor(rootId: string, objective: StrategicObjective) {
+    super(rootId, objective, "", "");
+  }
 
-const target = chart.series.push(
-  am5xy.StepLineSeries.new(root, {
-    xAxis,
-    yAxis,
-    valueXField: "target",
-    categoryYField: "category",
-    noRisers: true,
-    stepWidth: am5.percent(65),
-  }),
-);
+  protected createxAxis(): am5xy.ValueAxis<am5xy.AxisRendererX> {
+    const xAxis = am5xy.ValueAxis.new(this.root, {
+      min: 0,
+      renderer: am5xy.AxisRendererX.new(this.root, {}),
+    }) as am5xy.ValueAxis<am5xy.AxisRendererX>;
 
-target.strokes.template.setAll({ stroke: am5.color(0xdc2626), strokeWidth: 4 });
-target.data.setAll(data);
+    for (const { start, end, color, label } of this.ranges) {
+      const rangeDataItem = xAxis.makeDataItem({
+        value: start,
+        endValue: end,
+      });
+
+      xAxis.createAxisRange(rangeDataItem);
+
+      rangeDataItem.get("axisFill")!.setAll({
+        fill: am5.color(color),
+        fillOpacity: 0.4,
+        visible: true,
+      });
+    }
+
+    return xAxis;
+  }
+
+  protected createyAxis(): am5xy.CategoryAxis<am5xy.AxisRendererY> {
+    const axis = am5xy.CategoryAxis.new(this.root, {
+      categoryField: "objective",
+      renderer: am5xy.AxisRendererY.new(this.root, {}),
+    }) as am5xy.CategoryAxis<am5xy.AxisRendererY>;
+
+    axis.data.setAll([this.data]);
+    axis.get("renderer")!.labels.template.set("visible", false);
+
+    return axis;
+  }
+
+  private get ranges() {
+    return [
+      { start: 0, end: this.data.bad, color: 0x555555, label: "Bad" },
+      {
+        start: this.data.bad,
+        end: this.data.satisfactory,
+        color: 0x9ca3af,
+        label: "Satisfactory",
+      },
+      {
+        start: this.data.satisfactory,
+        end: this.data.excellent,
+        color: 0xd1d5db,
+        label: "Excellent",
+      },
+      {
+        start: this.data.excellent,
+        end: 1000000,
+        color: 0xf3f4f6,
+        label: "Outstanding",
+      },
+    ];
+  }
+
+  protected createSeries(): void {
+    const bar = this.chart.series.push(
+      am5xy.ColumnSeries.new(this.root, {
+        xAxis: this.xAxis,
+        yAxis: this.yAxis,
+        valueXField: "current",
+        categoryYField: "objective",
+        ...seriesAnimationConfig,
+        tooltip: am5.Tooltip.new(this.root, {
+          labelText: "{valueX}",
+        }),
+      }),
+    );
+
+    bar.columns.template.setAll({
+      height: am5.percent(35),
+      fill: am5.color(0x1e3a8a),
+    });
+
+    bar.data.setAll([this.data]);
+
+    this.drawTargetLine();
+  }
+
+  private drawTargetLine() {
+    const target = this.chart.series.push(
+      am5xy.StepLineSeries.new(this.root, {
+        xAxis: this.xAxis,
+        yAxis: this.yAxis,
+        valueXField: "goal",
+        categoryYField: "objective",
+        noRisers: true,
+        stepWidth: am5.percent(65),
+        ...seriesAnimationConfig,
+        tooltip: am5.Tooltip.new(this.root, {
+          labelText: "Goal: {valueX}",
+        }),
+      }),
+    );
+
+    target.strokes.template.setAll({
+      stroke: am5.color(0xdc2626),
+      strokeWidth: 4,
+    });
+
+    target.data.setAll([this.data]);
+  }
+
+  protected filters() {
+    return null;
+  }
+
+  protected updateSeries(): void {}
+}
