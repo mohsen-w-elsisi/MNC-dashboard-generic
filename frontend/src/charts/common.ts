@@ -12,6 +12,7 @@ export function createXYChart(root: am5.Root) {
     autoAppear: true,
     appearDuration: 1000,
     appearDelay: 100,
+    layout: root.verticalLayout,
   });
 }
 
@@ -67,6 +68,7 @@ export abstract class BasicChart<T> {
     this.yAxis.children.unshift(createYlabel(this.root, yLabel));
     this.createSeries();
     this.filters()?.subscribe((state) => this.updateSeries(state));
+    this.addLegened();
   }
 
   protected abstract createxAxis(): am5xy.Axis<am5xy.AxisRendererX>;
@@ -75,6 +77,18 @@ export abstract class BasicChart<T> {
   protected abstract filters(): Observable<unknown> | null;
   protected abstract createSeries(): void;
   protected abstract updateSeries(state: unknown): void;
+
+  protected addLegened() {
+    const legend = this.chart.children.unshift(
+      am5.Legend.new(this.root, {
+        layout: this.root.horizontalLayout,
+        centerX: am5.percent(50),
+        x: am5.percent(50),
+        paddingBottom: 16,
+      }),
+    );
+    legend.data.setAll(this.chart.series.values);
+  }
 }
 
 export abstract class BasicTimeSeriesChart<T> extends BasicChart<T> {

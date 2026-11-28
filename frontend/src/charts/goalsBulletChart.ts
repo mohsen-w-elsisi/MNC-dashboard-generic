@@ -73,7 +73,7 @@ class BulletChart extends BasicChart<StrategicObjective> {
       },
       {
         start: this.data.excellent,
-        end: 1000000,
+        end: 1000000, // very large number
         color: 0xf3f4f6,
         label: "Outstanding",
       },
@@ -133,4 +133,6 @@ class BulletChart extends BasicChart<StrategicObjective> {
   }
 
   protected updateSeries(): void {}
+
+  protected addLegened() {}
 }
