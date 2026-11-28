@@ -59,6 +59,21 @@ section {
   box-shadow: var(--shadow);
 }
 
+.chart-container {
+  display: flex;
+  flex-direction: column;
+
+  .chart {
+    flex: 1;
+    min-height: 0;
+  }
+
+  .chart-title {
+    font-size: 1.5rem;
+    text-align: center;
+  }
+}
+
 #tab-1 .tile {
   --fly-in-offset: -25vw;
 }

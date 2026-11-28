@@ -33,19 +33,19 @@
     }
   }
 
-  #market-share-chloropleth {
+  #market-share-chloropleth-container {
     grid-area: market-share-chloropleth;
   }
 
-  #sales-bar-chart {
+  #sales-bar-chart-container {
     grid-area: sales-bar-chart;
   }
 
-  #sales-timeseries {
+  #sales-timeseries-container {
     grid-area: sales-timeseries;
   }
 
-  #market-share-timeseries {
+  #market-share-timeseries-container {
     grid-area: market-share-timeseries;
   }
 }
