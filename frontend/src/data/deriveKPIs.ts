@@ -20,10 +20,10 @@ function deriveRevenueThisYear(sales: Sales[]): number {
 
 function deriveGlobalMarketShare(marketShare: MarketShare[]): number {
   const latestMarketShareYear = Math.max(
-    ...marketShare.map((share) => new Date(share.year).getUTCFullYear()),
+    ...marketShare.map((share) => new Date(share.date).getUTCFullYear()),
   );
   const latestMarketShare = marketShare.filter(
-    (share) => new Date(share.year).getUTCFullYear() === latestMarketShareYear,
+    (share) => new Date(share.date).getUTCFullYear() === latestMarketShareYear,
   );
   const globalMarketShare = latestMarketShare.length
     ? latestMarketShare.reduce((total, share) => total + share.ourCompany, 0) /

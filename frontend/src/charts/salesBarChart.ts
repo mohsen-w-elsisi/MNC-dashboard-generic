@@ -1,7 +1,7 @@
 import type { Sales } from "../data/models";
 
 export default function createSalesBarChart(
-  data: Sales[],
-  rootId: string,
+  _data: Sales[],
+  _rootId: string,
 ) {
 }

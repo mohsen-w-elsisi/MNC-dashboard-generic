@@ -1,10 +1,10 @@
-import type { KPI, MarketShare, Sales, SharePrice } from "../models";
+import type { MarketShare, Sales, SharePrice } from "../models";
 import deriveKPIs from "../deriveKPIs";
 import mockData from "./data.json";
 
 const marketShare = mockData.marketShare.map(({ year, ...other }) => ({
   ...other,
-  year: new Date(year, 0).getTime(),
+  date: new Date(year, 0).getTime(),
 })) as MarketShare[];
 
 const sales = mockData.sales.map(({ year, ...other }) => ({

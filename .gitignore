@@ -31,3 +31,4 @@ __pycache__/
 backend/test.py
 .venv
 .mypy_cache
+static

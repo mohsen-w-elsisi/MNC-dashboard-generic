@@ -26,7 +26,7 @@ class BulletChart extends BasicChart<StrategicObjective> {
       renderer: am5xy.AxisRendererX.new(this.root, {}),
     }) as am5xy.ValueAxis<am5xy.AxisRendererX>;
 
-    for (const { start, end, color, label } of this.ranges) {
+    for (const { start, end, color } of this.ranges) {
       const rangeDataItem = xAxis.makeDataItem({
         value: start,
         endValue: end,
