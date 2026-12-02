@@ -5,7 +5,10 @@ export interface Sales {
   productB: number;
   productC: number;
 }
+
 export type GlobalSales = Omit<Sales, "country">;
+
+export type DatelessSales = Omit<Sales, "date">;
 
 export interface SharePrice {
   date: number;
