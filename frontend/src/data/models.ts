@@ -1,9 +1,8 @@
-export interface Sales {
+export type ProductSalesListing = Record<Product, number>;
+
+export interface Sales extends ProductSalesListing {
   date: number;
   country: Country;
-  productA: number;
-  productB: number;
-  productC: number;
 }
 
 export type GlobalSales = Omit<Sales, "country">;
@@ -21,11 +20,9 @@ export interface SharePrice {
 export interface MarketShare {
   date: number;
   country: Country;
-  ourCompany: number;
-  competitor1: number;
-  competitor2: number;
-  others: number;
+  [company: Company]: number;
 }
+
 export type GlobalMarketShare = Omit<MarketShare, "country">;
 
 export interface StrategicObjective {
@@ -49,16 +46,6 @@ export interface KPI {
   operatingCountries: number;
 }
 
-export const COUNTRIES = ["USA", "Germany", "Egypt", "Qatar"] as const;
-export type Country = (typeof COUNTRIES)[number];
-
-export const COMPANIES = [
-  "ourCompany",
-  "competitor1",
-  "competitor2",
-  "others",
-] as const;
-export type Company = (typeof COMPANIES)[number];
-
-export const PRODUCTS = ["productA", "productB", "productC"] as const;
-export type Product = (typeof PRODUCTS)[number];
+export type Country = string;
+export type Company = string;
+export type Product = string;

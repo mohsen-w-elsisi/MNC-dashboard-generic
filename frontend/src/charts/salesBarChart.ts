@@ -1,16 +1,15 @@
 import * as am5 from "@amcharts/amcharts5";
 import * as am5xy from "@amcharts/amcharts5/xy";
 import type { Observable } from "rxjs";
-import {
-  PRODUCTS,
-  type DatelessSales,
-  type Product,
-  type Sales,
-} from "../data/models";
+import { type DatelessSales, type Product, type Sales } from "../data/models";
 import { BasicChart, seriesAnimationConfig } from "./common";
 import type { AxisRendererY } from "@amcharts/amcharts5/xy";
 import { productFilter } from "../filter";
-import { totalSales, totalSalesByCountry } from "../data/transformations";
+import {
+  productsOf,
+  totalSales,
+  totalSalesByCountry,
+} from "../data/transformations";
 
 export default function createSalesBarChart(data: Sales[], rootId: string) {
   new SalesBarChart(rootId, data);
@@ -42,7 +41,7 @@ class SalesBarChart extends BasicChart<Sales[]> {
   }
 
   protected createSeries(): void {
-    for (const product of PRODUCTS) {
+    for (const product of productsOf(this.data)) {
       const series = this.chart.series.push(
         am5xy.ColumnSeries.new(this.root, {
           xAxis: this.xAxis,
@@ -53,8 +52,12 @@ class SalesBarChart extends BasicChart<Sales[]> {
           stacked: true,
           width: am5.percent(90),
           ...seriesAnimationConfig,
+          tooltip: am5.Tooltip.new(this.root, {
+            labelText: `${product}: \${${product}}`,
+          }),
         }),
       );
+      series.columns.template.set("cursorOverStyle", "pointer");
       series.columns.template.events.on("click", () =>
         productFilter.next(product),
       );

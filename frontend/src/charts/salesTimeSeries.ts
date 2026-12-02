@@ -1,13 +1,7 @@
-import {
-  PRODUCTS,
-  type Country,
-  type GlobalSales,
-  type Product,
-  type Sales,
-} from "../data/models";
+import { type Country, type Product, type Sales } from "../data/models";
 import * as am5 from "@amcharts/amcharts5";
 import * as am5xy from "@amcharts/amcharts5/xy";
-import { toGlobalSales } from "../data/transformations";
+import { productsOf, toGlobalSales } from "../data/transformations";
 import { filters } from "../filter";
 import { BasicTimeSeriesChart, seriesAnimationConfig } from "./common";
 
@@ -28,9 +22,22 @@ class SalesTimeSeriesChart extends BasicTimeSeriesChart<Sales[]> {
   }
 
   protected createSeries(): void {
-    this.chart.series.clear();
-    PRODUCTS.forEach((product) => {
-      this.createProductSeries(product, this.data);
+    productsOf(this.data).forEach((product) => {
+      const series = this.chart.series.push(
+        am5xy.LineSeries.new(this.root, {
+          xAxis: this.xAxis,
+          yAxis: this.yAxis,
+          valueYField: product,
+          valueXField: "date",
+          name: product,
+          ...seriesAnimationConfig,
+          tooltip: am5.Tooltip.new(this.root, {
+            labelText: `{name}: {valueY}`,
+          }),
+        }),
+      );
+
+      series.data.setAll(this.data);
     });
   }
 
@@ -57,22 +64,5 @@ class SalesTimeSeriesChart extends BasicTimeSeriesChart<Sales[]> {
         series.show(100);
       });
     }
-  }
-
-  private createProductSeries(product: Product, regionalData: GlobalSales[]) {
-    const series = this.chart.series.push(
-      am5xy.LineSeries.new(this.root, {
-        xAxis: this.xAxis,
-        yAxis: this.yAxis,
-        valueYField: product,
-        valueXField: "date",
-        name: product,
-        ...seriesAnimationConfig,
-        tooltip: am5.Tooltip.new(this.root, {
-          labelText: `{name}: {valueY}`,
-        }),
-      }),
-    );
-    series.data.setAll(regionalData);
   }
 }

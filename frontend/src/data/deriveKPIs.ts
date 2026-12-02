@@ -1,4 +1,5 @@
 import type { KPI, MarketShare, Sales } from "./models";
+import { totalSales } from "./transformations";
 
 function deriveSalesThisYear(sales: Sales[]): number {
   const latestSalesYear = Math.max(
@@ -8,10 +9,7 @@ function deriveSalesThisYear(sales: Sales[]): number {
     (sale) => new Date(sale.date).getUTCFullYear() === latestSalesYear,
   );
 
-  return latestSales.reduce(
-    (total, sale) => total + sale.productA + sale.productB + sale.productC,
-    0,
-  );
+  return latestSales.reduce((total, sale) => total + totalSales(sale), 0);
 }
 
 function deriveRevenueThisYear(sales: Sales[]): number {

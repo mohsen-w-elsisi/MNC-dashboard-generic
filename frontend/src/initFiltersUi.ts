@@ -1,7 +1,7 @@
 import type { MdRadio } from "@material/web/radio/radio";
 import type { Country, Product } from "./data/models";
-import { countryFilter, productFilter } from "./filter";
 import type { MdOutlinedSelect } from "@material/web/select/outlined-select.js";
+import { countryFilter, productFilter } from "./filter";
 
 export default function initFiltersUi(
   availableCountries: readonly Country[],
@@ -35,6 +35,19 @@ export default function initFiltersUi(
     const selected = event.target as MdRadio;
     productFilter.next((selected.value as Product) || null);
   });
+
+  productFilter.subscribe((product) => {
+    const radioButtons = productRadioGroup.querySelectorAll("md-radio");
+    if (product == null) {
+      radioButtons[0].checked = true;
+      return;
+    }
+    for (const radio of radioButtons) {
+      radio.checked = radio.value == product;
+    }
+  });
+
+  countryFilter.subscribe((country) => countrySelect.select(country ?? ""));
 }
 
 function countrySelecttionOption(country: Country) {

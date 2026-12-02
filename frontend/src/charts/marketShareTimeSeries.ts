@@ -1,13 +1,12 @@
 import * as am5 from "@amcharts/amcharts5";
 import * as am5xy from "@amcharts/amcharts5/xy";
-import {
-  COMPANIES,
-  type Company,
-  type Country,
-  type GlobalMarketShare,
-  type MarketShare,
+import type {
+  Company,
+  Country,
+  GlobalMarketShare,
+  MarketShare,
 } from "../data/models";
-import toGlobalMarketShare from "../data/transformations";
+import toGlobalMarketShare, { companiesOf } from "../data/transformations";
 import { countryFilter } from "../filter";
 import { BasicTimeSeriesChart, seriesAnimationConfig } from "./common";
 
@@ -30,7 +29,7 @@ class MarketShareTimeSeriesChart extends BasicTimeSeriesChart<MarketShare[]> {
   protected createSeries(): void {
     this.chart.series.clear();
 
-    COMPANIES.forEach((company) => {
+    companiesOf(this.data).forEach((company) => {
       this.createCompanySeries(company, this.data);
     });
   }

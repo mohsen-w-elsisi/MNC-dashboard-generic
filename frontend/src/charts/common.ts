@@ -85,6 +85,7 @@ export abstract class BasicChart<T> {
         centerX: am5.percent(50),
         x: am5.percent(50),
         paddingBottom: 16,
+        clickTarget: "none",
       }),
     );
     legend.data.setAll(this.chart.series.values);
