@@ -1,0 +1,5 @@
+{
+  "dependencies": {
+    "@amcharts/amcharts5-geodata": "^5.2.0"
+  }
+}

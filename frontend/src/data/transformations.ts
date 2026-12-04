@@ -81,7 +81,7 @@ export function totalSales(sales: ProductSalesListing): number {
     .reduce((a, b) => a + b, 0);
 }
 
-function datesOf(data: { date: number }[]) {
+export function datesOf(data: { date: number }[]) {
   const uniqueYears = new Set(data.map((share) => share.date));
   return [...uniqueYears].sort((left, right) => left - right);
 }
@@ -106,6 +106,32 @@ export function companiesOf(
 ): Company[] {
   if (Array.isArray(marketShare))
     return companiesOf((marketShare as MarketShare[])[0]);
-  const specialKeys = ["date", "country", "year"];
+  const specialKeys = ["date", "country", "year", "id"];
   return Object.keys(marketShare).filter((e) => !specialKeys.includes(e));
+}
+
+export function countryNameToCode(countryName: string): string {
+  const countryCodes: Record<string, string> = {
+    "United States": "US",
+    USA: "US",
+    Canada: "CA",
+    Germany: "DE",
+    Egypt: "EG",
+    France: "FR",
+    Japan: "JP",
+    China: "CN",
+    India: "IN",
+    Brazil: "BR",
+    UK: "GB",
+    "South Korea": "KR",
+    Australia: "AU",
+    UAE: "AE",
+    "Saudi Arabia": "SA",
+    Spain: "ES",
+    Italy: "IT",
+    Mexico: "MX",
+    Qatar: "QA",
+  };
+
+  return countryCodes[countryName] || countryName;
 }

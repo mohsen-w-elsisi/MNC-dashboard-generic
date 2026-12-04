@@ -48,6 +48,13 @@ export default function initFiltersUi(
   });
 
   countryFilter.subscribe((country) => countrySelect.select(country ?? ""));
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") {
+      countryFilter.next(null);
+      productFilter.next(null);
+    }
+  });
 }
 
 function countrySelecttionOption(country: Country) {
