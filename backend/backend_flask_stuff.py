@@ -29,6 +29,7 @@ def getSales():
     productB = request.args.get("productB")
     productC = request.args.get("productC")
     country = request.args.get("country")
+    month = request.args.get("month")
     year = request.args.get("year")
     query = "SELECT * FROM sales WHERE 1=1"
     params = []
@@ -45,6 +46,9 @@ def getSales():
     if country:
         query += " AND country = ?"
         params.append(country)
+    if month:
+        query += " AND month = ?"
+        params.append(month)
     if year:
         query += " AND year = ?"
         params.append(year)
@@ -55,7 +59,7 @@ def getSales():
     results_dict = []
     for row in results_not_dict:
         row = dict(row)
-        actualTime = datetime(year=row["year"], month=1, day=1, tzinfo=timezone.utc)
+        actualTime = datetime(year=row["year"], month=row["month"], day=1, tzinfo=timezone.utc)
         date = int(actualTime.timestamp() * 1000)
         row["date"] = date
         results_dict.append(row)
@@ -75,6 +79,7 @@ def getMarketShare():
     competitorB = request.args.get("competitorB")
     others = request.args.get("others")
     country = request.args.get("country")
+    month = request.args.get("month")
     year = request.args.get("year")
     query = "SELECT * FROM marketShare WHERE 1=1"
     params = []
@@ -94,6 +99,9 @@ def getMarketShare():
     if country:
         query += " AND country = ?"
         params.append(country)
+    if month:
+        query += " AND month = ?"
+        params.append(month)
     if year:
         query += " AND year = ?"
         params.append(year)
@@ -104,7 +112,7 @@ def getMarketShare():
     results_dict = []
     for row in results_not_dict:
         row = dict(row)
-        actualTime = datetime(year=row["year"], month=1, day=1, tzinfo=timezone.utc)
+        actualTime = datetime(year=row["year"], month=row["month"], day=1, tzinfo=timezone.utc)
         date = int(actualTime.timestamp() * 1000)
         row["date"] = date
         results_dict.append(row)
