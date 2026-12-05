@@ -1,7 +1,13 @@
-import type { KPI, MarketShare, SharePrice, Sales } from "../data/models.ts";
+import type {
+  KPI,
+  MarketShare,
+  SharePrice,
+  Sales,
+  StrategicObjective,
+  StrategicObjectiveSubject,
+} from "../data/models.ts";
 
-import "./goalsBulletChart.ts";
-
+import createGoalsBulletChart from "./goalsBulletChart.ts";
 import createMarketShareChloropleth from "./marketShareChloropleth.ts";
 import createMarketShareTimeseriesChart from "./marketShareTimeSeries.ts";
 import createSalesBarChart from "./salesBarChart.ts";
@@ -15,6 +21,7 @@ export default function createCharts(
     sharePrice: SharePrice[];
     sales: Sales[];
     kpi: KPI;
+    strategicObjectives: StrategicObjective[];
   },
   rootIds: {
     marketShareTimeseriesChart: string;
@@ -23,14 +30,16 @@ export default function createCharts(
     salesTimeseriesChart: string;
     marketShareChloropleth: string;
     kpi: {
-      revenueThisYear: string;
-      salesThisYear: string;
-      globalMarketShare: string;
-      operatingCountries: string;
+      [key in keyof KPI]: string;
+    };
+    strategicObjectives: {
+      [key in StrategicObjectiveSubject]: string;
     };
   },
 ) {
   updateKPIs(data.kpi, rootIds.kpi);
+
+  createGoalsBulletChart(rootIds.strategicObjectives, data.strategicObjectives);
 
   createMarketShareTimeseriesChart(
     data.marketShare,

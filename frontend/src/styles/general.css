@@ -51,8 +51,7 @@ section {
   box-sizing: border-box;
 }
 
-article,
-form {
+.tile {
   box-sizing: border-box;
   overflow: hidden;
   border-radius: var(--rounded-corner-radius);
@@ -60,31 +59,49 @@ form {
   box-shadow: var(--shadow);
 }
 
-#tab-1 article {
+.chart-container {
+  display: flex;
+  flex-direction: column;
+
+  .chart {
+    flex: 1;
+    min-height: 0;
+  }
+
+  .chart-title {
+    font-size: 1.5rem;
+    text-align: center;
+    color: var(--text);
+  }
+}
+
+#tab-1 .tile {
   --fly-in-offset: -25vw;
 }
 
-#tab-2 article {
+#tab-2 .tile {
   --fly-in-offset: 25vw;
 }
 
 section {
   position: absolute;
   width: 100%;
+  height: calc(100% - 4rem);
 
   &:not(.show) {
     pointer-events: none;
   }
 
-  &.show article {
+  &.show .tile {
     opacity: 1;
     transform: translateX(0);
     transition-delay: calc(0.5s + var(--fly-delay));
   }
 
-  article {
+  .tile {
     transition-duration: 0.5s;
     transition-delay: var(--fly-delay);
+    transition-property: opacity, transform;
     opacity: 0;
     transform: translateX(var(--fly-in-offset));
   }

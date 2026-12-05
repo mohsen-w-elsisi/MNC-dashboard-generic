@@ -1,11 +1,12 @@
-export interface Sales {
+export type Sales = SalesAtTime & SalesAtCountry;
+
+export type SalesAtTime = Record<Product, number> & {
   date: number;
+};
+
+export type SalesAtCountry = Record<Product, number> & {
   country: Country;
-  productA: number;
-  productB: number;
-  productC: number;
-}
-export type GlobalSales = Omit<Sales, "country">;
+};
 
 export interface SharePrice {
   date: number;
@@ -15,39 +16,28 @@ export interface SharePrice {
   close: number;
 }
 
-export interface MarketShare {
-  year: number;
-  country: Country;
-  ourCompany: number;
-  competitor1: number;
-  competitor2: number;
-  others: number;
-}
-export type GlobalMarketShare = Omit<MarketShare, "country">;
+export type MarketShare = MarketShareAtDate & MarketShareAtCountry;
 
-export interface StrategicObjectives {
-  sharePrice: {
-    bad: number;
-    satisfactory: number;
-    excellent: number;
-    goal: number;
-    current: number;
-  };
-  globalMarketShare: {
-    bad: number;
-    satisfactory: number;
-    excellent: number;
-    goal: number;
-    current: number;
-  };
-  revenue: {
-    bad: number;
-    satisfactory: number;
-    excellent: number;
-    goal: number;
-    current: number;
-  };
+export type MarketShareAtDate = Record<Company, number> & {
+  date: number;
+};
+export type MarketShareAtCountry = Record<Company, number> & {
+  country: Country;
+};
+
+export interface StrategicObjective {
+  objective: StrategicObjectiveSubject;
+  bad: number;
+  satisfactory: number;
+  excellent: number;
+  goal: number;
+  current: number;
 }
+
+export type StrategicObjectiveSubject =
+  | "sharePrice"
+  | "globalMarketShare"
+  | "revenue";
 
 export interface KPI {
   revenueThisYear: number;
@@ -56,16 +46,6 @@ export interface KPI {
   operatingCountries: number;
 }
 
-export const COUNTRIES = ["USA", "Germany", "Egypt", "Qatar"] as const;
-export type Country = (typeof COUNTRIES)[number];
-
-export const COMPANIES = [
-  "ourCompany",
-  "competitor1",
-  "competitor2",
-  "others",
-] as const;
-export type Company = (typeof COMPANIES)[number];
-
-export const PRODUCTS = ["productA", "productB", "productC"] as const;
-export type Product = (typeof PRODUCTS)[number];
+export type Country = string;
+export type Company = string;
+export type Product = string;

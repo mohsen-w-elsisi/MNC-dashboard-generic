@@ -1,26 +1,23 @@
-import { COMPANIES, type MarketShare, type Sales } from "./models";
+import {
+  type MarketShare,
+  type Sales,
+  type SalesAtCountry,
+  type Country,
+  type Product,
+  type Company,
+  type MarketShareAtDate,
+  type SalesAtTime,
+} from "./models";
 
 export default function toGlobalMarketShare(
   data: MarketShare[],
-): GlobalMarketShare[] {
-  return getYears(data).map((year) => {
-    const sharesForYear = data.filter((share) => share.year === year);
-    const totals: GlobalMarketShare = {
-      year,
-      ourCompany: 0,
-      competitor1: 0,
-      competitor2: 0,
-      others: 0,
-    };
-
-    for (const share of sharesForYear) {
-      for (const company of COMPANIES) {
-        totals[company] += share[company];
-      }
-    }
+): MarketShareAtDate[] {
+  return datesOf(data).map((date) => {
+    const sharesForYear = data.filter((share) => share.date === date);
+    const totals: MarketShareAtDate = sharesForYear.reduce(sumMarketShare);
 
     if (sharesForYear.length > 0) {
-      for (const company of COMPANIES) {
+      for (const company of companiesOf(data)) {
         totals[company] /= sharesForYear.length;
       }
     }
@@ -29,36 +26,111 @@ export default function toGlobalMarketShare(
   });
 }
 
-type GlobalMarketShare = Omit<MarketShare, "country">;
-type GlobalSales = Omit<Sales, "country">;
-
-export function toGlobalSales(data: Sales[]): GlobalSales[] {
-  return getDates(data).map((date) => {
-    const salesForDate = data.filter((sale) => sale.date === date);
-
-    const totals: GlobalSales = {
-      date,
-      productA: 0,
-      productB: 0,
-      productC: 0,
-    };
-
-    for (const sale of salesForDate) {
-      totals.productA += sale.productA;
-      totals.productB += sale.productB;
-      totals.productC += sale.productC;
-    }
-
-    return totals;
-  });
+function sumMarketShare(a: MarketShare, b: MarketShare): MarketShare {
+  const summedMarketShare: Record<Company, number> = {};
+  for (const company of companiesOf(b)) {
+    summedMarketShare[company] = (a[company] ?? 0) + b[company];
+  }
+  return {
+    ...a,
+    ...summedMarketShare,
+  };
 }
 
-function getYears(data: { year: number }[]) {
-  const uniqueYears = new Set(data.map((share) => share.year));
+export function toGlobalSales(data: Sales[]): SalesAtTime[] {
+  return datesOf(data).map((date) =>
+    data
+      .filter((sale) => sale.date === date)
+      .reduce(sumIndividualProductSales, {
+        date,
+        productA: 0,
+        productB: 0,
+        productC: 0,
+      } as SalesAtTime),
+  );
+}
+
+export function totalSalesByCountry(data: Sales[]): SalesAtCountry[] {
+  return countriesOf(data).map((country) =>
+    data
+      .filter((sale) => sale.country === country)
+      .reduce(sumIndividualProductSales, {
+        country,
+      } as SalesAtCountry),
+  );
+}
+
+function sumIndividualProductSales<T extends Record<Product, number>>(
+  acc: T,
+  sale: Sales,
+): T {
+  const newListings: Record<Product, number> = {};
+  for (const product of productsOf(sale)) {
+    newListings[product] = (acc[product] ?? 0) + sale[product];
+  }
+  return {
+    ...acc,
+    ...newListings,
+  };
+}
+
+export function totalSales(sales: Record<Product, number>): number {
+  return productsOf(sales)
+    .map((product) => sales[product])
+    .reduce((a, b) => a + b, 0);
+}
+
+export function datesOf(data: { date: number }[]) {
+  const uniqueYears = new Set(data.map((share) => share.date));
   return [...uniqueYears].sort((left, right) => left - right);
 }
 
-function getDates(data: { date: Sales["date"] }[]) {
-  const uniqueDates = new Set(data.map((sale) => sale.date));
-  return [...uniqueDates].sort((left, right) => left - right);
+export function countriesOf(data: Sales[]): Country[] {
+  const countries = new Set<string>();
+  data.forEach(({ country }) => countries.add(country));
+  return Array.from(countries);
+}
+
+export function productsOf(
+  sales: Record<Product, number> | Record<Product, number>[],
+): Product[] {
+  if (Array.isArray(sales))
+    return productsOf((sales as Record<Product, number>[])[0]);
+  const specialKeys = ["date", "country", "year"];
+  return Object.keys(sales).filter((e) => !specialKeys.includes(e));
+}
+
+export function companiesOf(
+  marketShare: MarketShare | MarketShare[],
+): Company[] {
+  if (Array.isArray(marketShare))
+    return companiesOf((marketShare as MarketShare[])[0]);
+  const specialKeys = ["date", "country", "year", "id"];
+  return Object.keys(marketShare).filter((e) => !specialKeys.includes(e));
+}
+
+export function countryNameToCode(countryName: string): string {
+  const countryCodes: Record<string, string> = {
+    "United States": "US",
+    USA: "US",
+    Canada: "CA",
+    Germany: "DE",
+    Egypt: "EG",
+    France: "FR",
+    Japan: "JP",
+    China: "CN",
+    India: "IN",
+    Brazil: "BR",
+    UK: "GB",
+    "South Korea": "KR",
+    Australia: "AU",
+    UAE: "AE",
+    "Saudi Arabia": "SA",
+    Spain: "ES",
+    Italy: "IT",
+    Mexico: "MX",
+    Qatar: "QA",
+  };
+
+  return countryCodes[countryName] || countryName;
 }

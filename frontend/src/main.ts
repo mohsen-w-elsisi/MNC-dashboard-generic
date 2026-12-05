@@ -8,8 +8,8 @@ import "@material/web/radio/radio.js";
 import setupTabs from "./tabs.ts";
 import createCharts from "./charts/index.ts";
 import initFiltersUi from "./initFiltersUi.ts";
-import { COUNTRIES, PRODUCTS } from "./data/models.ts";
 import fetchDataFromServer from "./data/server.ts";
+import { countriesOf, productsOf } from "./data/transformations.ts";
 
 console.log("hello world!");
 
@@ -20,9 +20,11 @@ setupTabs({
   tab2: "tab-2",
 });
 
-initFiltersUi(COUNTRIES, PRODUCTS);
+const data = await fetchDataFromServer("http://127.0.0.1:5000");
 
-createCharts(await fetchDataFromServer("http://127.0.0.1:5000"), {
+initFiltersUi(countriesOf(data.sales), productsOf(data.sales));
+
+createCharts(data, {
   marketShareTimeseriesChart: "market-share-timeseries",
   sharePriceChart: "share-price-chart",
   salesBarChart: "sales-bar-chart",
@@ -33,5 +35,10 @@ createCharts(await fetchDataFromServer("http://127.0.0.1:5000"), {
     salesThisYear: "sales-this-year",
     globalMarketShare: "global-market-share",
     operatingCountries: "operating-countries",
+  },
+  strategicObjectives: {
+    sharePrice: "share-price-bullet-chart",
+    globalMarketShare: "global-market-share-bullet-chart",
+    revenue: "revenue-bullet-chart",
   },
 });

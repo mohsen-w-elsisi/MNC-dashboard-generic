@@ -1,13 +1,12 @@
 import * as am5 from "@amcharts/amcharts5";
 import * as am5xy from "@amcharts/amcharts5/xy";
-import {
-  COMPANIES,
-  type Company,
-  type Country,
-  type GlobalMarketShare,
-  type MarketShare,
+import type {
+  Company,
+  Country,
+  MarketShareAtDate,
+  MarketShare,
 } from "../data/models";
-import toGlobalMarketShare from "../data/transformations";
+import toGlobalMarketShare, { companiesOf } from "../data/transformations";
 import { countryFilter } from "../filter";
 import { BasicTimeSeriesChart, seriesAnimationConfig } from "./common";
 
@@ -18,7 +17,7 @@ export default function createMarketShareTimeseriesChart(
   new MarketShareTimeSeriesChart(rootId, data);
 }
 
-class MarketShareTimeSeriesChart extends BasicTimeSeriesChart<MarketShare> {
+class MarketShareTimeSeriesChart extends BasicTimeSeriesChart<MarketShare[]> {
   constructor(rootId: string, data: MarketShare[]) {
     super(rootId, data, "Year", "Market Share (%)");
   }
@@ -30,7 +29,7 @@ class MarketShareTimeSeriesChart extends BasicTimeSeriesChart<MarketShare> {
   protected createSeries(): void {
     this.chart.series.clear();
 
-    COMPANIES.forEach((company) => {
+    companiesOf(this.data).forEach((company) => {
       this.createCompanySeries(company, this.data);
     });
   }
@@ -48,14 +47,14 @@ class MarketShareTimeSeriesChart extends BasicTimeSeriesChart<MarketShare> {
 
   private createCompanySeries(
     company: Company,
-    regionalData: GlobalMarketShare[] | MarketShare[],
+    regionalData: MarketShareAtDate[] | MarketShare[],
   ) {
     const series = this.chart.series.push(
       am5xy.LineSeries.new(this.root, {
         xAxis: this.xAxis,
         yAxis: this.yAxis,
         valueYField: company,
-        valueXField: "year",
+        valueXField: "date",
         name: company,
         ...seriesAnimationConfig,
         tooltip: am5.Tooltip.new(this.root, {

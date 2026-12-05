@@ -3,7 +3,7 @@
   grid-template-areas:
     "kpis               bullet-chart"
     "share-price-chart  share-price-chart";
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: 1fr 2fr;
   grid-template-rows: 1fr 1fr;
 
   gap: 1rem;
@@ -39,11 +39,17 @@
     }
   }
 
-  #bullet-chart {
+  #bullet-chart-container {
     grid-area: bullet-chart;
+
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr 1fr;
+
+    gap: 1rem;
   }
 
-  #share-price-chart {
+  #share-price-chart-container {
     grid-area: share-price-chart;
   }
 }

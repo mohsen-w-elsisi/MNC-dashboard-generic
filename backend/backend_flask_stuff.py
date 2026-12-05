@@ -4,13 +4,20 @@ from flask import Flask, request, jsonify
 from datetime import datetime, timezone
 
 db_path = Path(__file__).parent / "visualization_database.db"
-app = Flask(__name__)
+app = Flask(__name__, static_url_path="")
 app.json.sort_keys = False
+
 
 @app.after_request
 def add_cors_headers(request):
     request.headers["Access-Control-Allow-Origin"] = "*"
     return request
+
+
+@app.route("/")
+def dashboard_page():
+    return app.send_static_file("index.html")
+
 
 @app.route("/api/sales")
 def getSales():
@@ -41,20 +48,21 @@ def getSales():
     if year:
         query += " AND year = ?"
         params.append(year)
-    
+
     query += " ORDER BY year ASC"
-    cursor.execute(query,params)
+    cursor.execute(query, params)
     results_not_dict = cursor.fetchall()
     results_dict = []
     for row in results_not_dict:
         row = dict(row)
-        actualTime = datetime(year=row['year'], month=1, day=1, tzinfo=timezone.utc)
+        actualTime = datetime(year=row["year"], month=1, day=1, tzinfo=timezone.utc)
         date = int(actualTime.timestamp() * 1000)
-        row['date'] = date
+        row["date"] = date
         results_dict.append(row)
     connection.close()
-    
+
     return jsonify(results_dict)
+
 
 @app.route("/api/market-share")
 def getMarketShare():
@@ -89,20 +97,21 @@ def getMarketShare():
     if year:
         query += " AND year = ?"
         params.append(year)
-    
+
     query += " ORDER BY year ASC"
-    cursor.execute(query,params)
+    cursor.execute(query, params)
     results_not_dict = cursor.fetchall()
     results_dict = []
     for row in results_not_dict:
         row = dict(row)
-        actualTime = datetime(year=row['year'], month=1, day=1, tzinfo=timezone.utc)
+        actualTime = datetime(year=row["year"], month=1, day=1, tzinfo=timezone.utc)
         date = int(actualTime.timestamp() * 1000)
-        row['date'] = date
+        row["date"] = date
         results_dict.append(row)
     connection.close()
-    
+
     return jsonify(results_dict)
+
 
 @app.route("/api/share-value")
 def getShareValue():
@@ -113,7 +122,7 @@ def getShareValue():
     month = request.args.get("month")
     year = request.args.get("year")
     query = "SELECT * FROM shareValue WHERE 1=1"
-    params= []
+    params = []
 
     if month:
         query += " AND month = ?"
@@ -123,18 +132,25 @@ def getShareValue():
         params.append(year)
 
     query += " ORDER BY year ASC, month ASC"
-    cursor.execute(query,params)
+    cursor.execute(query, params)
     results_not_dict = cursor.fetchall()
     results_dict = []
     for row in results_not_dict:
         row = dict(row)
+<<<<<<< HEAD
         actualTime = datetime(year=row['year'], month=row['month'], day=1, tzinfo=timezone.utc)
+=======
+        actualTime = datetime(
+            year=row["year"], month=row["month"] + 1, day=1, tzinfo=timezone.utc
+        )
+>>>>>>> 2ac3d147bea61999d49d385c0cd5559361fcbea6
         date = int(actualTime.timestamp() * 1000)
-        row['date'] = date
+        row["date"] = date
         results_dict.append(row)
     connection.close()
-    
+
     return jsonify(results_dict)
+
 
 @app.route("/api/strategic-objectives")
 def getStrategicObjectives():
@@ -144,18 +160,19 @@ def getStrategicObjectives():
 
     objective = request.args.get("objective")
     query = "SELECT * FROM StrategicObjectives WHERE 1=1"
-    params= []
+    params = []
 
     if objective:
         query += " AND objective = ?"
         params.append(objective)
 
-    cursor.execute(query,params)
+    cursor.execute(query, params)
     results_not_dict = cursor.fetchall()
     results_dict = [dict(row) for row in results_not_dict]
     connection.close()
-    
+
     return jsonify(results_dict)
 
+
 if __name__ == "__main__":
-    app.run(debug=True)
+    app.run(host="0.0.0.0", port=5000, debug=True)
