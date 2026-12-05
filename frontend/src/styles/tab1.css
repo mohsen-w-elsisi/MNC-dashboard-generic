@@ -47,9 +47,14 @@
     grid-template-rows: 1fr 1fr;
 
     gap: 1rem;
+    
+    .last-child {
+      grid-column: 1 / span 2;
+    }
   }
 
   #share-price-chart-container {
     grid-area: share-price-chart;
   }
 }
+

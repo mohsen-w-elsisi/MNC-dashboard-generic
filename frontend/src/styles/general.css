@@ -9,6 +9,10 @@
 
   --shadow: 0 3px 9px rgb(55 65 81 / 16%);
   --rounded-corner-radius: 1rem;
+
+  font-family:
+    -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial,
+    sans-serif;
 }
 
 body {

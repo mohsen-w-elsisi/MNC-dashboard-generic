@@ -21,6 +21,8 @@ const worldCounriesWithPalastine = {
   ),
 };
 
+const ourCompanyName = "Apple";
+
 export default function createMarketShareChloropleth(
   data: MarketShare[],
   rootId: string,
@@ -78,7 +80,7 @@ class MarketShareChloropleth {
   private createRelavantCountriesSeries() {
     this.relavantCountriesSeries = this.chart.series.push(
       am5map.MapPolygonSeries.new(this.root, {
-        valueField: "ourCompany",
+        valueField: ourCompanyName,
         calculateAggregates: true,
         interactive: true,
         geoJSON: worldCounriesWithPalastine,
@@ -90,7 +92,7 @@ class MarketShareChloropleth {
       {
         target: this.relavantCountriesSeries.mapPolygons.template,
         dataField: "value",
-        minValue: 0,
+        minValue: this.minHeatValue,
         maxValue: this.maxHeatValue,
         min: am5.color(0xf0f5ff),
         max: am5.color(0x1122ff),
@@ -141,7 +143,7 @@ class MarketShareChloropleth {
         orientation: "vertical",
         startColor: am5.color(0xf0f5ff),
         endColor: am5.color(0x1122ff),
-        startText: "0%",
+        startText: `${this.minHeatValue}%`,
         endText: `${this.maxHeatValue}%`,
         stepCount: 5,
         x: am5.percent(100),
@@ -154,7 +156,7 @@ class MarketShareChloropleth {
     );
 
     this.relavantCountriesSeries.events.on("datavalidated", () => {
-      this.legend.set("startValue", 0);
+      this.legend.set("startValue", this.minHeatValue);
       this.legend.set("endValue", this.maxHeatValue);
     });
   }
@@ -167,10 +169,17 @@ class MarketShareChloropleth {
   }
 
   private get maxHeatValue() {
-    const ourCompanyData = this.data.map((share) => share.ourCompany);
+    const ourCompanyData = this.data.map((share) => share[ourCompanyName]);
     const maxMarketShare = Math.max(...ourCompanyData);
     const maxHeatValue = Math.ceil(maxMarketShare / 10) * 10;
     return maxHeatValue;
+  }
+
+  private get minHeatValue() {
+    const ourCompanyData = this.data.map((share) => share[ourCompanyName]);
+    const minMarketShare = Math.min(...ourCompanyData);
+    const minHeatValue = Math.floor(minMarketShare / 10) * 10;
+    return minHeatValue;
   }
 }
 
