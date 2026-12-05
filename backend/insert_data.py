@@ -5,7 +5,7 @@ from pathlib import Path
 from database import create_tables
 
 csv_path = Path(__file__).parent / "dataset.csv"
-df = pd.read_csv(csv_path, skiprows=1)
+df = pd.read_csv(csv_path)
 
 sales_data = df[['productA', 'productB', 'productC', 'country', 'year']]
 market_share_data = df[['ourCompany', 'competitor1', 'competitor2', 'other', 'country', 'year']]
