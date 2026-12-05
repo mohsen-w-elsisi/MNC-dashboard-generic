@@ -128,7 +128,7 @@ def getShareValue():
     results_dict = []
     for row in results_not_dict:
         row = dict(row)
-        actualTime = datetime(year=row['year'], month=row['month'] + 1, day=1, tzinfo=timezone.utc)
+        actualTime = datetime(year=row['year'], month=row['month'], day=1, tzinfo=timezone.utc)
         date = int(actualTime.timestamp() * 1000)
         row['date'] = date
         results_dict.append(row)

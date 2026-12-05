@@ -35,7 +35,7 @@ def create_tables():
             close REAL DEFAULT 0.0,
             high REAL DEFAULT 0.0,
             low REAL DEFAULT 0.0,                     
-            month INTEGER CHECK (month >= 0 AND month <= 11),
+            month INTEGER CHECK (month >= 1 AND month <= 12),
             year INTEGER CHECK (year >= 2016 AND year < 2026),       
             PRIMARY KEY (month, year)
         ) STRICT;
