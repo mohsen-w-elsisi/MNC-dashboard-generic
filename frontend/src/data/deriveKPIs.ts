@@ -24,7 +24,7 @@ function deriveGlobalMarketShare(marketShare: MarketShare[]): number {
     (share) => new Date(share.date).getUTCFullYear() === latestMarketShareYear,
   );
   const globalMarketShare = latestMarketShare.length
-    ? latestMarketShare.reduce((total, share) => total + share.ourCompany, 0) /
+    ? latestMarketShare.reduce((total, share) => total + share["Apple"], 0) /
       latestMarketShare.length
     : 0;
 
