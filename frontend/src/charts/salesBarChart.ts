@@ -1,7 +1,7 @@
 import * as am5 from "@amcharts/amcharts5";
 import * as am5xy from "@amcharts/amcharts5/xy";
 import type { Observable } from "rxjs";
-import { type DatelessSales, type Product, type Sales } from "../data/models";
+import { type SalesAtCountry, type Product, type Sales } from "../data/models";
 import { BasicChart, seriesAnimationConfig } from "./common";
 import type { AxisRendererY } from "@amcharts/amcharts5/xy";
 import { productFilter } from "../filter";
@@ -78,7 +78,7 @@ class SalesBarChart extends BasicChart<Sales[]> {
     this.yAxis.data.setAll(this.sortedSalesBy(product));
   }
 
-  private sortedSalesBy(product: Product | null): DatelessSales[] {
+  private sortedSalesBy(product: Product | null): SalesAtCountry[] {
     if (product) {
       return totalSalesByCountry(this.data).toSorted(
         (l, r) => l[product] - r[product],

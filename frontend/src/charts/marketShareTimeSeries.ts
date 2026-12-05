@@ -3,7 +3,7 @@ import * as am5xy from "@amcharts/amcharts5/xy";
 import type {
   Company,
   Country,
-  GlobalMarketShare,
+  MarketShareAtDate,
   MarketShare,
 } from "../data/models";
 import toGlobalMarketShare, { companiesOf } from "../data/transformations";
@@ -47,7 +47,7 @@ class MarketShareTimeSeriesChart extends BasicTimeSeriesChart<MarketShare[]> {
 
   private createCompanySeries(
     company: Company,
-    regionalData: GlobalMarketShare[] | MarketShare[],
+    regionalData: MarketShareAtDate[] | MarketShare[],
   ) {
     const series = this.chart.series.push(
       am5xy.LineSeries.new(this.root, {

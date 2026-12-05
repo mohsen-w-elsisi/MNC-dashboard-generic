@@ -1,21 +1,20 @@
 import {
   type MarketShare,
   type Sales,
-  type DatelessSales,
+  type SalesAtCountry,
   type Country,
-  type ProductSalesListing,
   type Product,
   type Company,
-  type GlobalMarketShare,
-  type GlobalSales,
+  type MarketShareAtDate,
+  type SalesAtTime,
 } from "./models";
 
 export default function toGlobalMarketShare(
   data: MarketShare[],
-): GlobalMarketShare[] {
+): MarketShareAtDate[] {
   return datesOf(data).map((date) => {
     const sharesForYear = data.filter((share) => share.date === date);
-    const totals: GlobalMarketShare = sharesForYear.reduce(sumMarketShare);
+    const totals: MarketShareAtDate = sharesForYear.reduce(sumMarketShare);
 
     if (sharesForYear.length > 0) {
       for (const company of companiesOf(data)) {
@@ -38,7 +37,7 @@ function sumMarketShare(a: MarketShare, b: MarketShare): MarketShare {
   };
 }
 
-export function toGlobalSales(data: Sales[]): GlobalSales[] {
+export function toGlobalSales(data: Sales[]): SalesAtTime[] {
   return datesOf(data).map((date) =>
     data
       .filter((sale) => sale.date === date)
@@ -47,25 +46,25 @@ export function toGlobalSales(data: Sales[]): GlobalSales[] {
         productA: 0,
         productB: 0,
         productC: 0,
-      } as GlobalSales),
+      } as SalesAtTime),
   );
 }
 
-export function totalSalesByCountry(data: Sales[]): DatelessSales[] {
+export function totalSalesByCountry(data: Sales[]): SalesAtCountry[] {
   return countriesOf(data).map((country) =>
     data
       .filter((sale) => sale.country === country)
       .reduce(sumIndividualProductSales, {
         country,
-      } as DatelessSales),
+      } as SalesAtCountry),
   );
 }
 
-function sumIndividualProductSales<T extends ProductSalesListing>(
+function sumIndividualProductSales<T extends Record<Product, number>>(
   acc: T,
   sale: Sales,
 ): T {
-  const newListings: ProductSalesListing = {};
+  const newListings: Record<Product, number> = {};
   for (const product of productsOf(sale)) {
     newListings[product] = (acc[product] ?? 0) + sale[product];
   }
@@ -75,7 +74,7 @@ function sumIndividualProductSales<T extends ProductSalesListing>(
   };
 }
 
-export function totalSales(sales: ProductSalesListing): number {
+export function totalSales(sales: Record<Product, number>): number {
   return productsOf(sales)
     .map((product) => sales[product])
     .reduce((a, b) => a + b, 0);
@@ -93,10 +92,10 @@ export function countriesOf(data: Sales[]): Country[] {
 }
 
 export function productsOf(
-  sales: ProductSalesListing | ProductSalesListing[],
+  sales: Record<Product, number> | Record<Product, number>[],
 ): Product[] {
   if (Array.isArray(sales))
-    return productsOf((sales as ProductSalesListing[])[0]);
+    return productsOf((sales as Record<Product, number>[])[0]);
   const specialKeys = ["date", "country", "year"];
   return Object.keys(sales).filter((e) => !specialKeys.includes(e));
 }

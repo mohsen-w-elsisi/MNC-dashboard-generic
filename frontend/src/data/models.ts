@@ -1,13 +1,12 @@
-export type ProductSalesListing = Record<Product, number>;
+export type Sales = SalesAtTime & SalesAtCountry;
 
-export interface Sales extends ProductSalesListing {
+export type SalesAtTime = Record<Product, number> & {
   date: number;
+};
+
+export type SalesAtCountry = Record<Product, number> & {
   country: Country;
-}
-
-export type GlobalSales = Omit<Sales, "country">;
-
-export type DatelessSales = Omit<Sales, "date">;
+};
 
 export interface SharePrice {
   date: number;
@@ -17,13 +16,14 @@ export interface SharePrice {
   close: number;
 }
 
-export interface MarketShare {
-  date: number;
-  country: Country;
-  [company: Company]: number;
-}
+export type MarketShare = MarketShareAtDate & MarketShareAtCountry;
 
-export type GlobalMarketShare = Omit<MarketShare, "country">;
+export type MarketShareAtDate = Record<Company, number> & {
+  date: number;
+};
+export type MarketShareAtCountry = Record<Company, number> & {
+  country: Country;
+};
 
 export interface StrategicObjective {
   objective: StrategicObjectiveSubject;
