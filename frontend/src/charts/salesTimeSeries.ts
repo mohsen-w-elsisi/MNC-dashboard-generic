@@ -32,7 +32,7 @@ class SalesTimeSeriesChart extends BasicTimeSeriesChart<Sales[]> {
           name: product,
           ...seriesAnimationConfig,
           tooltip: am5.Tooltip.new(this.root, {
-            labelText: `{name}: {valueY}`,
+            labelText: `{date.formatDate('MMMM, yyyy')}\n{name}: \${valueY}`,
           }),
         }),
       );

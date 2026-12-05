@@ -95,7 +95,7 @@ export abstract class BasicChart<T> {
 export abstract class BasicTimeSeriesChart<T> extends BasicChart<T> {
   createxAxis(): am5xy.DateAxis<am5xy.AxisRendererX> {
     return am5xy.DateAxis.new(this.root, {
-      baseInterval: { timeUnit: "year", count: 1 },
+      baseInterval: { timeUnit: "month", count: 1 },
       gridIntervals: [{ timeUnit: "year", count: 1 }],
       renderer: am5xy.AxisRendererX.new(this.root, {}),
     });

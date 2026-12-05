@@ -96,7 +96,7 @@ export function productsOf(
 ): Product[] {
   if (Array.isArray(sales))
     return productsOf((sales as Record<Product, number>[])[0]);
-  const specialKeys = ["date", "country", "year"];
+  const specialKeys = ["date", "country", "month", "year"];
   return Object.keys(sales).filter((e) => !specialKeys.includes(e));
 }
 
@@ -105,32 +105,32 @@ export function companiesOf(
 ): Company[] {
   if (Array.isArray(marketShare))
     return companiesOf((marketShare as MarketShare[])[0]);
-  const specialKeys = ["date", "country", "year", "id"];
+  const specialKeys = ["date", "country", "month", "year", "id"];
   return Object.keys(marketShare).filter((e) => !specialKeys.includes(e));
 }
 
 export function countryNameToCode(countryName: string): string {
   const countryCodes: Record<string, string> = {
-    "United States": "US",
-    USA: "US",
-    Canada: "CA",
-    Germany: "DE",
-    Egypt: "EG",
-    France: "FR",
-    Japan: "JP",
-    China: "CN",
-    India: "IN",
-    Brazil: "BR",
-    UK: "GB",
-    "South Korea": "KR",
     Australia: "AU",
-    UAE: "AE",
-    "Saudi Arabia": "SA",
-    Spain: "ES",
+    Austria: "AT",
+    Canada: "CA",
+    China: "CN",
+    Colombia: "CO",
+    France: "FR",
+    Germany: "DE",
     Italy: "IT",
+    Japan: "JP",
     Mexico: "MX",
-    Qatar: "QA",
+    Netherlands: "NL",
+    Singapore: "SG",
+    "South Korea": "KR",
+    Spain: "ES",
+    Taiwan: "TW",
+    Thailand: "TH",
+    UAE: "AE",
+    "United Kingdom": "GB",
+    "United States": "US",
   };
 
-  return countryCodes[countryName] || countryName;
+  return countryCodes[countryName] ?? countryName;
 }

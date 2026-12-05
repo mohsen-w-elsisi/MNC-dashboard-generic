@@ -58,8 +58,8 @@ class MarketShareTimeSeriesChart extends BasicTimeSeriesChart<MarketShare[]> {
         name: company,
         ...seriesAnimationConfig,
         tooltip: am5.Tooltip.new(this.root, {
-          labelText: `{name}: {valueY}%`,
-        }),
+          labelText: `{date.formatDate('MMMM, yyyy')}\n{name}: {valueY}%`,
+        }), 
       }),
     );
 

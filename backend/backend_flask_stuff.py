@@ -59,6 +59,9 @@ def getSales():
     results_dict = []
     for row in results_not_dict:
         row = dict(row)
+        row["Smartphone"] = row.pop("productA")
+        row["Laptop"] = row.pop("productB")
+        row["Tablet"] = row.pop("productC")
         actualTime = datetime(year=row["year"], month=row["month"], day=1, tzinfo=timezone.utc)
         date = int(actualTime.timestamp() * 1000)
         row["date"] = date
@@ -112,6 +115,10 @@ def getMarketShare():
     results_dict = []
     for row in results_not_dict:
         row = dict(row)
+        row["Apple"] = row.pop("ourCompany")
+        row["Samsung"] = row.pop("competitor1")
+        row["Huawei"] = row.pop("competitor2")
+        row["Other"] = row.pop("others")
         actualTime = datetime(year=row["year"], month=row["month"], day=1, tzinfo=timezone.utc)
         date = int(actualTime.timestamp() * 1000)
         row["date"] = date
